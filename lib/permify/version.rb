@@ -11,5 +11,5 @@ OpenAPI Generator version: 7.2.0
 =end
 
 module Permify
-  VERSION = 'v1.5.4'
+  VERSION = '1.5.4'
 end

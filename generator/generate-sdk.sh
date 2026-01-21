@@ -5,7 +5,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="${SCRIPT_DIR}/.."
 DEFAULT_OPENAPI_FILE="${SCRIPT_DIR}/openapi.json"
-DEFAULT_GEM_NAME="permify-ruby"
+DEFAULT_GEM_NAME="permify"
 DEFAULT_MODULE_NAME="Permify"
 
 usage() {
@@ -79,6 +79,7 @@ if [[ -z "${OPENAPI_VERSION}" ]]; then
     echo "Error: Could not extract version from OpenAPI file"
     exit 1
 fi
+OPENAPI_VERSION="${OPENAPI_VERSION#v}"
 
 echo "Generating Ruby SDK..."
 echo "  OpenAPI file: ${OPENAPI_ABSOLUTE_PATH}"
@@ -104,6 +105,11 @@ java -jar "${GENERATOR_JAR}" generate \
     --additional-properties=moduleName="${MODULE_NAME}" \
     --additional-properties=gemVersion="${OPENAPI_VERSION}" \
     --additional-properties=gemLicense="AGPL-3.0" \
+    --additional-properties=gemAuthor="Ufuk Civan Atbas" \
+    --additional-properties=gemAuthorEmail="ufuk.civan@fusionauth.io" \
+    --additional-properties=gemHomepage="https://permify.co" \
+    --additional-properties=gemSummary="Permify is an open source authorization service for creating fine-grained and scalable authorization systems." \
+    --additional-properties=gemDescription="Permify is an open source authorization service for creating fine-grained and scalable authorization systems." \
     --skip-validate-spec
 
 
